@@ -104,7 +104,7 @@ func (p *McpPlugin) RegisterHandler() map[string]http.HandlerFunc {
 		),
 	)
 	s.AddTool(streamInfoTool, func(ctx context.Context, request mcp.CallToolRequest) (*mcp.CallToolResult, error) {
-		streamPath, ok := request.Params.Arguments["streamPath"].(string)
+		streamPath, ok := request.GetArguments()["streamPath"].(string)
 		if !ok || streamPath == "" {
 			return mcp.NewToolResultError("流路径不能为空"), nil
 		}
@@ -163,7 +163,7 @@ func (p *McpPlugin) RegisterHandler() map[string]http.HandlerFunc {
 		//),
 	)
 	s.AddTool(snapTool, func(ctx context.Context, request mcp.CallToolRequest) (*mcp.CallToolResult, error) {
-		streamPath, ok := request.Params.Arguments["streamPath"].(string)
+		streamPath, ok := request.GetArguments()["streamPath"].(string)
 		if !ok || streamPath == "" {
 			return mcp.NewToolResultError("流路径不能为空"), nil
 		}
